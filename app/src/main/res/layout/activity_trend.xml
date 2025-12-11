@@ -3,50 +3,41 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background_dark"
-    android:padding="16dp">
+    android:fillViewport="true">
 
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="16dp">
 
-        <!-- Header -->
+        <!-- Title -->
+        <TextView
+            android:text="📈 Phân tích Xu hướng (90 ngày)"
+            android:textSize="24sp"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Chart Card -->
         <LinearLayout
-            android:orientation="horizontal"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="16dp">
 
-            <Button
-                android:id="@+id/btnBack"
-                android:text="← Quay lại"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="@color/accent_red"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/lineChart"
+                android:layout_width="match_parent"
+                android:layout_height="300dp" />
 
-            <TextView
-                android:text="📈 Phân tích Xu hướng (90 ngày)"
-                android:textSize="24sp"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="16dp" />
         </LinearLayout>
 
-        <!-- Chart -->
-        <com.github.mikephil.charting.charts.LineChart
-            android:id="@+id/lineChart"
-            android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/card_bg" />
-
-        <!-- Stats Cards -->
+        <!-- Stats Cards Row 1 -->
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
@@ -59,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/card_bg"
-                android:padding="12dp"
+                android:padding="16dp"
                 android:layout_marginEnd="8dp">
 
                 <TextView
@@ -67,12 +58,13 @@
                     android:textSize="12sp"
                     android:textColor="@color/text_secondary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" />
 
                 <TextView
                     android:id="@+id/txtPercentChange"
                     android:text="0%"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
                     android:textColor="@color/accent_red"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
@@ -85,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/card_bg"
-                android:padding="12dp"
+                android:padding="16dp"
                 android:layout_marginStart="8dp">
 
                 <TextView
@@ -93,12 +85,13 @@
                     android:textSize="12sp"
                     android:textColor="@color/text_secondary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" />
 
                 <TextView
                     android:id="@+id/txtConsistency"
                     android:text="0/100"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
                     android:textColor="@color/accent_red"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
@@ -106,11 +99,12 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Stats Cards Row 2 -->
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="24dp">
 
             <LinearLayout
                 android:orientation="vertical"
@@ -118,7 +112,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/card_bg"
-                android:padding="12dp"
+                android:padding="16dp"
                 android:layout_marginEnd="8dp">
 
                 <TextView
@@ -126,12 +120,13 @@
                     android:textSize="12sp"
                     android:textColor="@color/text_secondary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" />
 
                 <TextView
                     android:id="@+id/txtVolatility"
                     android:text="0"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
                     android:textColor="@color/accent_red"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
@@ -144,7 +139,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/card_bg"
-                android:padding="12dp"
+                android:padding="16dp"
                 android:layout_marginStart="8dp">
 
                 <TextView
@@ -152,12 +147,13 @@
                     android:textSize="12sp"
                     android:textColor="@color/text_secondary"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" />
 
                 <TextView
                     android:id="@+id/txtStreak"
                     android:text="0 ngày"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
                     android:textColor="@color/accent_red"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
@@ -165,47 +161,73 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Trend Summary -->
+        <!-- Trend Summary Section -->
         <TextView
             android:text="📊 Tóm tắt Xu hướng"
-            android:textSize="20sp"
+            android:textSize="18sp"
             android:textColor="@color/text_primary"
             android:textStyle="bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="12dp" />
 
-        <TextView
-            android:id="@+id/txtTrendSummary"
-            android:text="Đang tải..."
-            android:textSize="16sp"
-            android:textColor="@color/text_primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <LinearLayout
+            android:orientation="vertical"
             android:background="@drawable/card_bg"
             android:padding="16dp"
-            android:layout_marginBottom="16dp" />
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
 
-        <!-- AI Insights -->
+            <TextView
+                android:id="@+id/txtTrendSummary"
+                android:text="Đang tải..."
+                android:textSize="15sp"
+                android:textColor="@color/text_primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <!-- AI Insights Section -->
         <TextView
             android:text="💡 Gợi ý AI"
-            android:textSize="20sp"
+            android:textSize="18sp"
             android:textColor="@color/text_primary"
             android:textStyle="bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="12dp" />
 
-        <TextView
-            android:id="@+id/txtAIInsight"
-            android:text="Đang phân tích..."
-            android:textSize="16sp"
-            android:textColor="@color/text_primary"
+        <LinearLayout
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/card_bg"
-            android:padding="16dp" />
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/txtAIInsight"
+                android:text="Đang phân tích..."
+                android:textSize="15sp"
+                android:textColor="@color/text_primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+        <!-- Back Button -->
+        <Button
+            android:id="@+id/btnBack"
+            android:text="← Quay lại"
+            android:textAllCaps="false"
+            android:textColor="@color/text_secondary"
+            android:background="@drawable/input_bg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp" />
 
     </LinearLayout>
 </ScrollView>
-
